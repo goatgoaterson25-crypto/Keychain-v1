@@ -12,5 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Keychain-v1"
+
+rootProject.name = "AiKeyAutofill"
 include(":app")

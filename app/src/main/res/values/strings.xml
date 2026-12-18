@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Key Autofill</string>
+    <string name="enable_banner_text">Turn on AI Key Autofill to fill API keys in any app</string>
+    <string name="enable_button_text">Enable</string>
+    <string name="add_key_button_text">Add a key</string>
+    <string name="no_keys_yet">No keys saved yet. Tap \"Add a key\" to get started.</string>
+    <string name="unlock_prompt_title">Unlock to autofill</string>
+    <string name="unlock_prompt_subtitle">Confirm it\'s you before filling this API key</string>
+    <string name="save_failed_generic">Couldn\'t read this screen</string>
+    <string name="save_failed_no_match">No recognizable API key found to save</string>
+    <string name="enter_a_key">Paste a key first</string>
+    <string name="key_shape_mismatch">That doesn\'t look like a %1$s key</string>
+    <string name="key_saved">Key saved</string>
+    <string name="open_console_button_text">Open provider console</string>
+    <string name="save_key_button_text">Save pasted key</string>
+    <string name="add_key_title">Add an API key</string>
+    <string name="key_input_hint">Paste your key here</string>
+</resources>

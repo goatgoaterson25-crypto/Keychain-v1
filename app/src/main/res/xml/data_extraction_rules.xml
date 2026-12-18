@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Belt-and-suspenders: allowBackup is already false in the manifest, but we
+  also explicitly deny cloud backup / device-to-device transfer of the
+  encrypted key store file, in case a future manifest edit flips allowBackup
+  back on without someone revisiting this file.
+-->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapability="true">
+        <exclude domain="sharedpref" path="ai_key_store_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="ai_key_store_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

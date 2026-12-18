@@ -1,10 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="Keychain-v1">
-        <activity android:name=".MainActivity" android:exported="true">
+
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- INTERNET is used only to open provider console pages via Custom Tabs
+         and, optionally, to validate a pasted key with a cheap "list models"
+         call. It is never used to transmit stored keys anywhere. -->
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AiKeyAutofill">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Transparent activity used purely to trigger BiometricPrompt
+             before an autofill Dataset is allowed to decrypt/reveal a key. -->
+        <activity
+            android:name=".ui.UnlockActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AiKeyAutofill.Transparent" />
+
+        <activity
+            android:name=".ui.AddKeyActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AiKeyAutofill" />
+
+        <service
+            android:name=".service.AiKeyAutofillService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service_config" />
+        </service>
+
     </application>
 </manifest>
