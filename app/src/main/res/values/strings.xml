@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AI Key Autofill</string>
+    <string name="app_name">Keychain</string>
     <string name="enable_banner_text">Turn on AI Key Autofill to fill API keys in any app</string>
     <string name="enable_button_text">Enable</string>
     <string name="add_key_button_text">Add a key</string>
